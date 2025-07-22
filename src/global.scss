@@ -1,37 +1,110 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+/* Estilos adicionales para ToDo App */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-/* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+:root {
+  --ion-font-family: 'Inter', sans-serif;
+}
 
-/* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+/* Asegurar que los iconos tengan el tamaño correcto */
+ion-icon {
+  font-size: 1.2em;
+  
+  &[slot="start"] {
+    margin-inline-end: 8px;
+  }
+  
+  &[slot="end"] {
+    margin-inline-start: 8px;
+  }
+  
+  &[slot="icon-only"] {
+    font-size: 1.4em;
+  }
+}
 
-/* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+ion-card {
+  --border-radius: 16px;
+}
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+ion-button {
+  --border-radius: 12px;
+  text-transform: none;
+  font-weight: 500;
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+ion-chip {
+  --border-radius: 8px;
+}
+
+* {
+  transition: all 0.2s ease;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ion-color-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ion-color-medium);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ion-color-dark);
+}
+
+/* Estilos para los botones de acción del formulario */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  
+  .cancel-button {
+    flex: 1;
+    --border-radius: 12px;
+    height: 48px;
+    font-weight: 500;
+  }
+  
+  .save-button {
+    flex: 2;
+    --border-radius: 12px;
+    height: 48px;
+    font-weight: 600;
+  }
+}
+
+/* Estilos para el hint informativo */
+.form-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(var(--ion-color-medium-rgb), 0.1);
+  border-radius: 8px;
+  
+  ion-icon {
+    font-size: 1.1em;
+  }
+  
+  span {
+    font-size: 0.9em;
+    color: var(--ion-color-medium);
+  }
+}
+
+/* Mejora del título del formulario */
+.form-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  ion-icon {
+    font-size: 1.2em;
+  }
+}

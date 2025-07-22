@@ -1,0 +1,146 @@
+.modal-content {
+  padding: 20px;
+}
+
+.list-info-card {
+  margin-bottom: 20px;
+  border-radius: 16px;
+
+  .list-header {
+    .list-details {
+      h2 {
+        margin: 0 0 8px 0;
+        color: var(--ion-color-dark);
+      }
+
+      p {
+        margin: 0 0 12px 0;
+        color: var(--ion-color-medium);
+      }
+
+      .list-meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+    }
+  }
+}
+
+.add-task-button {
+  margin-bottom: 20px;
+  --border-radius: 12px;
+  height: 48px;
+}
+
+.add-task-form {
+  margin-bottom: 20px;
+  border-radius: 16px;
+
+  ion-item {
+    --border-radius: 8px;
+    margin-bottom: 12px;
+  }
+}
+
+.tasks-section {
+  h3 {
+    margin: 24px 0 16px 0;
+    color: var(--ion-color-dark);
+    font-weight: 600;
+  }
+}
+
+.task-card {
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border-left: 4px solid var(--ion-color-primary);
+  transition: all 0.3s ease;
+
+  &.completed {
+    opacity: 0.6;
+    border-left-color: var(--ion-color-success);
+
+    .completed-text {
+      text-decoration: line-through;
+      color: var(--ion-color-medium);
+    }
+  }
+
+  &.overdue {
+    border-left-color: var(--ion-color-danger);
+    background: rgba(var(--ion-color-danger-rgb), 0.05);
+  }
+
+  .task-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    .task-content {
+      flex: 1;
+
+      h4 {
+        margin: 0 0 4px 0;
+        font-weight: 600;
+        color: var(--ion-color-dark);
+      }
+
+      .task-description {
+        margin: 0 0 12px 0;
+        color: var(--ion-color-medium);
+        font-size: 0.9em;
+      }
+
+      .task-meta {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+
+        .meta-chip {
+          height: 24px;
+          font-size: 0.75em;
+
+          ion-icon {
+            font-size: 0.9em;
+          }
+        }
+      }
+
+      .task-timestamps {
+        small {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          color: var(--ion-color-medium);
+          font-size: 0.8em;
+
+          ion-icon {
+            font-size: 0.9em;
+          }
+        }
+      }
+    }
+  }
+}
+
+.empty-tasks-state {
+  text-align: center;
+  padding: 40px 20px;
+
+  .empty-icon {
+    font-size: 3em;
+    color: var(--ion-color-medium);
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    color: var(--ion-color-dark);
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+  }
+}

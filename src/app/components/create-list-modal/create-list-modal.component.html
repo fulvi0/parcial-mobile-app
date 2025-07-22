@@ -1,0 +1,97 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Nueva Lista</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="modal-content">
+    <ion-item>
+      <ion-input
+        [(ngModel)]="listData.title"
+        placeholder="Título de la lista"
+        maxlength="50"
+        counter="true">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-textarea
+        [(ngModel)]="listData.description"
+        placeholder="Descripción (opcional)"
+        maxlength="200"
+        counter="true"
+        rows="3">
+      </ion-textarea>
+    </ion-item>
+
+    <!-- Color Selection -->
+    <div class="selection-section">
+      <h4>Selecciona un Color</h4>
+      <div class="color-grid">
+        <ion-radio-group [(ngModel)]="listData.color">
+          <div class="color-options">
+            <ion-item *ngFor="let color of colors" class="color-option">
+              <ion-radio [value]="color.value" slot="start"></ion-radio>
+              <ion-avatar slot="start" [class]="'color-' + color.value">
+                <div class="color-circle"></div>
+              </ion-avatar>
+              <ion-label>{{ color.label }}</ion-label>
+            </ion-item>
+          </div>
+        </ion-radio-group>
+      </div>
+    </div>
+
+    <!-- Icon Selection -->
+    <div class="selection-section">
+      <h4>Selecciona un Ícono</h4>
+      <div class="icon-grid">
+        <div class="icon-options">
+          <ion-button
+            *ngFor="let icon of icons"
+            fill="outline"
+            [color]="listData.icon === icon ? listData.color : 'medium'"
+            class="icon-button"
+            (click)="listData.icon = icon">
+            <ion-icon [name]="icon" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <div class="preview-section">
+      <h4>Vista Previa</h4>
+      <ion-card class="preview-card">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon [name]="listData.icon" [color]="listData.color"></ion-icon>
+            {{ listData.title || 'Título de la lista' }}
+          </ion-card-title>
+          <ion-card-subtitle *ngIf="listData.description">
+            {{ listData.description }}
+          </ion-card-subtitle>
+        </ion-card-header>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()" fill="clear">
+        Cancelar
+      </ion-button>
+      <ion-button (click)="createList()" [disabled]="!listData.title.trim()">
+        Crear Lista
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,75 @@
+.modal-content {
+  padding: 20px;
+}
+
+.selection-section {
+  margin: 24px 0;
+
+  h4 {
+    margin-bottom: 16px;
+    color: var(--ion-color-dark);
+    font-weight: 600;
+  }
+}
+
+.color-options {
+  display: grid;
+  gap: 8px;
+
+  .color-option {
+    --border-radius: 12px;
+    margin-bottom: 4px;
+
+    ion-avatar {
+      width: 32px;
+      height: 32px;
+      margin-right: 12px;
+
+      .color-circle {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+      }
+    }
+
+    &.color-primary .color-circle { background: var(--ion-color-primary); }
+    &.color-secondary .color-circle { background: var(--ion-color-secondary); }
+    &.color-tertiary .color-circle { background: var(--ion-color-tertiary); }
+    &.color-success .color-circle { background: var(--ion-color-success); }
+    &.color-warning .color-circle { background: var(--ion-color-warning); }
+    &.color-danger .color-circle { background: var(--ion-color-danger); }
+  }
+}
+
+.icon-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 8px;
+
+  .icon-button {
+    aspect-ratio: 1;
+    margin: 0;
+
+    ion-icon {
+      font-size: 1.5em;
+    }
+  }
+}
+
+.preview-section {
+  margin-top: 24px;
+
+  .preview-card {
+    margin: 0;
+
+    ion-card-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      ion-icon {
+        font-size: 1.3em;
+      }
+    }
+  }
+}

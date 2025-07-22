@@ -1,0 +1,283 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <ion-icon [name]="todoList?.icon" [color]="todoList?.color"></ion-icon>
+      {{ todoList?.title }}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="modal-content">
+    <!-- List Info -->
+    <ion-card class="list-info-card">
+      <ion-card-content>
+        <div class="list-header">
+          <div class="list-details">
+            <h2>{{ todoList?.title }}</h2>
+            <p *ngIf="todoList?.description">{{ todoList?.description }}</p>
+            <div class="list-meta">
+              <ion-chip color="medium">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <ion-label>{{
+                  todoList?.createdAt | date : "dd/MM/yyyy"
+                }}</ion-label>
+              </ion-chip>
+              <ion-chip [color]="todoList?.color">
+                <ion-icon name="list-outline"></ion-icon>
+                <ion-label>{{ todoList?.tasks?.length || 0 }} tareas</ion-label>
+              </ion-chip>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Add Task Button -->
+    <ion-button
+      expand="block"
+      fill="outline"
+      [color]="todoList?.color"
+      (click)="toggleAddTaskForm()"
+      class="add-task-button"
+    >
+      <ion-icon
+        [name]="showAddTaskForm ? 'remove' : 'add'"
+        slot="start"
+      ></ion-icon>
+      {{ showAddTaskForm ? "Cancelar" : "Agregar Nueva Tarea" }}
+    </ion-button>
+
+    <!-- Add Task Form -->
+    <ion-card *ngIf="showAddTaskForm" class="add-task-form">
+      <ion-card-header>
+        <ion-card-title>Nueva Tarea</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item>
+          <ion-input
+            [(ngModel)]="newTask.title"
+            placeholder="Título de la tarea"
+            maxlength="100"
+            counter="true"
+          >
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-textarea
+            [(ngModel)]="newTask.description"
+            placeholder="Descripción (opcional)"
+            maxlength="300"
+            counter="true"
+            rows="3"
+          >
+          </ion-textarea>
+        </ion-item>
+
+        <!-- Priority Selection -->
+        <ion-item>
+          <ion-select
+            [(ngModel)]="newTask.priority"
+            interface="action-sheet"
+            placeholder="Seleccionar Prioridad"
+          >
+            <div slot="label">
+              <ion-icon name="flag-outline"></ion-icon>
+              Prioridad
+            </div>
+            <ion-select-option
+              *ngFor="let priority of priorities"
+              [value]="priority.value"
+            >
+              {{ priority.label }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- Category Selection -->
+        <ion-item>
+          <ion-select
+            [(ngModel)]="newTask.category"
+            interface="action-sheet"
+            placeholder="Seleccionar Categoría"
+          >
+            <div slot="label">
+              <ion-icon name="folder-outline"></ion-icon>
+              Categoría
+            </div>
+            <ion-select-option
+              *ngFor="let category of categories"
+              [value]="category.value"
+            >
+              {{ category.label }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- Due Date -->
+        <ion-item>
+          <ion-datetime
+            [(ngModel)]="newTask.dueDate"
+            presentation="date"
+            [min]="minDate"
+            placeholder="Seleccionar fecha"
+          >
+            <div slot="title">
+              <ion-icon name="calendar-outline"></ion-icon>
+              Fecha de Vencimiento
+            </div>
+          </ion-datetime>
+        </ion-item>
+
+        <!-- Due Time -->
+        <ion-item *ngIf="newTask.dueDate">
+          <ion-datetime
+            [(ngModel)]="newTask.dueTime"
+            presentation="time"
+            placeholder="Seleccionar hora"
+          >
+            <div slot="title">
+              <ion-icon name="time-outline"></ion-icon>
+              Hora de Vencimiento
+            </div>
+          </ion-datetime>
+        </ion-item>
+
+        <!-- Action Buttons - Mejorados con mejor UX -->
+        <div class="form-actions">
+          <!-- Botón Cancelar -->
+          <ion-button
+            expand="block"
+            fill="clear"
+            color="medium"
+            (click)="cancelTask()"
+            class="cancel-button"
+          >
+            <ion-icon name="arrow-back" slot="start"></ion-icon>
+            Cancelar
+          </ion-button>
+
+          <!-- Botón Guardar -->
+          <ion-button
+            expand="block"
+            (click)="addTask()"
+            [color]="todoList?.color"
+            [disabled]="!newTask.title.trim()"
+            class="save-button"
+          >
+            <ion-icon name="checkmark" slot="start"></ion-icon>
+            Guardar Tarea
+          </ion-button>
+        </div>
+
+        <!-- Hint para el usuario -->
+        <div class="form-hint" *ngIf="!newTask.title.trim()">
+          <ion-icon name="information-circle-outline" color="medium"></ion-icon>
+          <span>Ingresa un título para poder guardar la tarea</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Tasks List -->
+    <div
+      class="tasks-section"
+      *ngIf="todoList?.tasks && todoList.tasks.length > 0"
+    >
+      <h3>Tareas ({{ todoList.tasks.length }})</h3>
+
+      <ion-card
+        *ngFor="let task of todoList.tasks; trackBy: trackByTaskId"
+        class="task-card"
+        [class.completed]="task.isCompleted"
+        [class.overdue]="isOverdue(task)"
+      >
+        <ion-card-content>
+          <div class="task-header">
+            <ion-checkbox
+              [(ngModel)]="task.isCompleted"
+              (ionChange)="toggleTaskCompletion(task)"
+              [color]="todoList.color"
+            >
+            </ion-checkbox>
+
+            <div class="task-content">
+              <h4 [class.completed-text]="task.isCompleted">
+                {{ task.title }}
+              </h4>
+              <p *ngIf="task.description" class="task-description">
+                {{ task.description }}
+              </p>
+
+              <div class="task-meta">
+                <!-- Priority -->
+                <ion-chip
+                  [color]="getPriorityConfig(task.priority).color"
+                  class="meta-chip"
+                >
+                  <ion-icon
+                    [name]="getPriorityConfig(task.priority).icon"
+                  ></ion-icon>
+                  <ion-label>{{
+                    getPriorityConfig(task.priority).label
+                  }}</ion-label>
+                </ion-chip>
+
+                <!-- Category -->
+                <ion-chip color="medium" class="meta-chip">
+                  <ion-icon
+                    [name]="getCategoryConfig(task.category).icon"
+                  ></ion-icon>
+                  <ion-label>{{
+                    getCategoryConfig(task.category).label
+                  }}</ion-label>
+                </ion-chip>
+
+                <!-- Due Date -->
+                <ion-chip
+                  *ngIf="task.dueDate"
+                  [color]="isOverdue(task) ? 'danger' : 'primary'"
+                  class="meta-chip"
+                >
+                  <ion-icon name="calendar-outline"></ion-icon>
+                  <ion-label>{{ formatDueDate(task) }}</ion-label>
+                </ion-chip>
+              </div>
+
+              <div class="task-timestamps">
+                <small>
+                  <ion-icon name="time-outline"></ion-icon>
+                  Creada: {{ task.createdAt | date : "dd/MM/yyyy HH:mm" }}
+                </small>
+              </div>
+            </div>
+
+            <ion-button
+              fill="clear"
+              size="small"
+              (click)="presentTaskOptions(task)"
+            >
+              <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Empty Tasks State -->
+    <div
+      class="empty-tasks-state"
+      *ngIf="!todoList?.tasks || todoList.tasks.length === 0"
+    >
+      <ion-icon name="checkmark-done-outline" class="empty-icon"></ion-icon>
+      <h3>¡Lista vacía!</h3>
+      <p>Agrega tu primera tarea para comenzar</p>
+    </div>
+  </div>
+</ion-content>

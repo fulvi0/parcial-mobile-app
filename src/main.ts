@@ -8,7 +8,10 @@ import { AppComponent } from './app/app.component';
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
-    provideIonicAngular(),
+    provideIonicAngular({
+      // Configuración para asegurar que los iconos funcionen
+      mode: 'ios' // o 'md' para Material Design
+    }),
     provideRouter(routes, withPreloading(PreloadAllModules)),
   ],
 });
