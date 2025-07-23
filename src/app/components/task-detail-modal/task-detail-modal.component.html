@@ -12,7 +12,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content [scrollY]="true">
   <div class="modal-content">
     <!-- List Info -->
     <ion-card class="list-info-card">
@@ -56,33 +56,38 @@
     <!-- Add Task Form -->
     <ion-card *ngIf="showAddTaskForm" class="add-task-form">
       <ion-card-header>
-        <ion-card-title>Nueva Tarea</ion-card-title>
+        <ion-card-title class="form-title">
+          <ion-icon name="add-circle-outline"></ion-icon>
+          Nueva Tarea
+        </ion-card-title>
       </ion-card-header>
 
       <ion-card-content>
-        <ion-item>
+        <ion-item class="input-item">
           <ion-input
             [(ngModel)]="newTask.title"
             placeholder="Título de la tarea"
             maxlength="100"
             counter="true"
+            class="custom-input"
           >
           </ion-input>
         </ion-item>
 
-        <ion-item>
+        <ion-item class="input-item">
           <ion-textarea
             [(ngModel)]="newTask.description"
             placeholder="Descripción (opcional)"
             maxlength="300"
             counter="true"
             rows="3"
+            class="custom-textarea"
           >
           </ion-textarea>
         </ion-item>
 
         <!-- Priority Selection -->
-        <ion-item>
+        <ion-item class="select-item">
           <ion-select
             [(ngModel)]="newTask.priority"
             interface="action-sheet"
@@ -102,7 +107,7 @@
         </ion-item>
 
         <!-- Category Selection -->
-        <ion-item>
+        <ion-item class="select-item">
           <ion-select
             [(ngModel)]="newTask.category"
             interface="action-sheet"
@@ -122,7 +127,7 @@
         </ion-item>
 
         <!-- Due Date -->
-        <ion-item>
+        <ion-item class="datetime-item">
           <ion-datetime
             [(ngModel)]="newTask.dueDate"
             presentation="date"
@@ -137,7 +142,7 @@
         </ion-item>
 
         <!-- Due Time -->
-        <ion-item *ngIf="newTask.dueDate">
+        <ion-item *ngIf="newTask.dueDate" class="datetime-item">
           <ion-datetime
             [(ngModel)]="newTask.dueTime"
             presentation="time"
@@ -149,33 +154,6 @@
             </div>
           </ion-datetime>
         </ion-item>
-
-        <!-- Action Buttons - Mejorados con mejor UX -->
-        <div class="form-actions">
-          <!-- Botón Cancelar -->
-          <ion-button
-            expand="block"
-            fill="clear"
-            color="medium"
-            (click)="cancelTask()"
-            class="cancel-button"
-          >
-            <ion-icon name="arrow-back" slot="start"></ion-icon>
-            Cancelar
-          </ion-button>
-
-          <!-- Botón Guardar -->
-          <ion-button
-            expand="block"
-            (click)="addTask()"
-            [color]="todoList?.color"
-            [disabled]="!newTask.title.trim()"
-            class="save-button"
-          >
-            <ion-icon name="checkmark" slot="start"></ion-icon>
-            Guardar Tarea
-          </ion-button>
-        </div>
 
         <!-- Hint para el usuario -->
         <div class="form-hint" *ngIf="!newTask.title.trim()">
@@ -279,5 +257,37 @@
       <h3>¡Lista vacía!</h3>
       <p>Agrega tu primera tarea para comenzar</p>
     </div>
+    
+    <!-- Espaciador para asegurar que el contenido no quede oculto -->
+    <div class="bottom-spacer"></div>
   </div>
 </ion-content>
+
+<!-- Footer FIJO con botones siempre visibles -->
+<ion-footer *ngIf="showAddTaskForm" class="task-footer">
+  <ion-toolbar class="footer-toolbar">
+    <div class="footer-buttons">
+      <!-- Botón Cancelar -->
+      <ion-button
+        (click)="cancelTask()"
+        fill="clear"
+        color="medium"
+        class="cancel-button"
+      >
+        <ion-icon name="arrow-back" slot="start"></ion-icon>
+        Cancelar
+      </ion-button>
+
+      <!-- Botón Guardar -->
+      <ion-button
+        (click)="addTask()"
+        [color]="todoList?.color"
+        [disabled]="!newTask.title.trim()"
+        class="save-button"
+      >
+        <ion-icon name="checkmark" slot="start"></ion-icon>
+        Guardar Tarea
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

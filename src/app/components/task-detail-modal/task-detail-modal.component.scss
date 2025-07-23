@@ -1,5 +1,16 @@
 .modal-content {
   padding: 20px;
+  padding-bottom: 120px; // Extra space to ensure buttons are always visible
+  
+  /* iOS scroll and safe area fixes */
+  -webkit-overflow-scrolling: touch;
+  overflow-scrolling: touch;
+  padding-top: max(20px, env(safe-area-inset-top));
+  padding-bottom: max(120px, calc(120px + env(safe-area-inset-bottom)));
+  
+  @media (max-height: 700px) {
+    padding-bottom: max(140px, calc(140px + env(safe-area-inset-bottom))); // Even more space on shorter screens
+  }
 }
 
 .list-info-card {
@@ -31,6 +42,19 @@
   margin-bottom: 20px;
   --border-radius: 12px;
   height: 48px;
+  
+  /* iOS button fixes */
+  font-size: 16px !important;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  
+  &:active {
+    -webkit-transform: scale(0.98);
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
 }
 
 .add-task-form {
@@ -40,6 +64,71 @@
   ion-item {
     --border-radius: 8px;
     margin-bottom: 12px;
+  }
+
+  .form-actions {
+    padding: 20px 0 32px 0;
+    margin: 16px 0 0 0;
+    background: var(--ion-color-step-50, #ffffff);
+    border-top: 1px solid var(--ion-color-step-100, #e1e1e6);
+    border-radius: 0 0 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    
+    .save-button {
+      --border-radius: 12px;
+      height: 48px;
+      font-weight: 600;
+      margin: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      --color: #ffffff;
+      --background: var(--ion-color-primary);
+      --background-hover: var(--ion-color-primary-shade);
+      --background-activated: var(--ion-color-primary-shade);
+      
+      &:disabled {
+        --background: var(--ion-color-medium);
+        --color: var(--ion-color-medium-contrast);
+        opacity: 0.6;
+      }
+    }
+    
+    .cancel-button {
+      --border-radius: 12px;
+      height: 40px;
+      margin: 0;
+      --color: var(--ion-color-medium-shade);
+      --background: transparent;
+      border: 1px solid var(--ion-color-step-200, #c8c7cc);
+      
+      &:hover {
+        --background: var(--ion-color-step-100, #f4f5f8);
+      }
+    }
+
+    @media (max-height: 700px) {
+      padding-bottom: 40px;
+    }
+  }
+
+  .form-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: var(--ion-color-light);
+    border-radius: 8px;
+    margin-top: 12px;
+    
+    ion-icon {
+      flex-shrink: 0;
+    }
+    
+    span {
+      font-size: 0.9em;
+      color: var(--ion-color-medium);
+    }
   }
 }
 
@@ -142,5 +231,200 @@
 
   p {
     color: var(--ion-color-medium);
+  }
+}
+
+
+// CORRECCIONES CRÍTICAS PARA SCROLL Y FOOTER
+ion-content {
+  --overflow: auto !important;
+  overflow: auto !important;
+  
+  /* iOS scroll momentum fixes */
+  -webkit-overflow-scrolling: touch !important;
+  overflow-scrolling: touch !important;
+}
+
+// Espaciador para evitar que el contenido quede oculto
+.bottom-spacer {
+  height: 120px; // Espacio para el footer fijo
+}
+
+// Footer fijo mejorado
+.task-footer {
+  position: fixed !important;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  
+  /* iOS safe area fix for footer */
+  padding-bottom: env(safe-area-inset-bottom);
+  
+  .footer-toolbar {
+    --background: rgba(255, 255, 255, 0.95);
+    --border-color: var(--ion-color-light);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .footer-buttons {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    width: 100%;
+
+    .cancel-button {
+      flex: 1;
+      --border-radius: 12px;
+      height: 48px;
+      font-weight: 500;
+      min-height: 48px;
+      
+      /* iOS button fixes */
+      font-size: 16px !important;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      
+      &:active {
+        -webkit-transform: scale(0.98);
+        transform: scale(0.98);
+        transition: transform 0.1s ease;
+      }
+    }
+
+    .save-button {
+      flex: 2;
+      --border-radius: 12px;
+      height: 48px;
+      font-weight: 600;
+      min-height: 48px;
+      
+      /* iOS button fixes */
+      font-size: 16px !important;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      
+      &:active:not(:disabled) {
+        -webkit-transform: scale(0.98);
+        transform: scale(0.98);
+        transition: transform 0.1s ease;
+      }
+      
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+// Mejorar elementos del formulario
+.input-item,
+.select-item,
+.datetime-item {
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 56px;
+  margin-bottom: 16px;
+  border: 2px solid var(--ion-color-light);
+  transition: border-color 0.2s ease;
+
+  &:focus-within {
+    border-color: var(--ion-color-primary);
+  }
+
+  .custom-input,
+  .custom-textarea {
+    --padding-start: 0;
+    --padding-end: 0;
+    font-size: 16px !important; // Evitar zoom en iOS
+    
+    /* iOS input fixes */
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
+  }
+  
+  /* iOS-specific input styling */
+  ion-input, ion-textarea {
+    --color: var(--ion-color-dark);
+    --placeholder-color: var(--ion-color-medium);
+    font-size: 16px !important;
+  }
+}
+
+// Mejorar el formulario de agregar tareas
+.add-task-form {
+  margin-bottom: 140px; // Espacio para el footer fijo
+  --border-radius: 16px;
+  
+  .form-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    ion-icon {
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+// Asegurar que el contenido sea scrolleable
+.modal-content {
+  padding-bottom: 140px; // Espacio para el footer
+  min-height: calc(100vh - 200px);
+}
+
+// Mejoras específicas para el botón de agregar tarea
+.add-task-button {
+  margin-bottom: 20px;
+  --border-radius: 12px;
+  height: 48px;
+  min-height: 48px;
+}
+
+// Mejoras para dispositivos pequeños
+@media (max-height: 600px) {
+  .footer-buttons {
+    padding: 12px 16px;
+    
+    .cancel-button,
+    .save-button {
+      height: 44px;
+      min-height: 44px;
+    }
+  }
+  
+  .bottom-spacer {
+    height: 100px;
+  }
+  
+  .add-task-form {
+    margin-bottom: 120px;
+  }
+}
+
+// Estilo para modo oscuro
+@media (prefers-color-scheme: dark) {
+  .task-footer .footer-toolbar {
+    --background: rgba(0, 0, 0, 0.95);
+  }
+}
+
+// Asegurar que funcione en iOS
+@supports (-webkit-touch-callout: none) {
+  .task-footer {
+    position: -webkit-sticky !important;
+    position: sticky !important;
   }
 }

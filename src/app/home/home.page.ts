@@ -52,6 +52,12 @@ export class HomePage implements OnInit {
     });
 
     await modal.present();
+
+    const { data } = await modal.onWillDismiss();
+    if (data?.created) {
+      // The list was successfully created, TodoService will update automatically via Observable
+      console.log('Lista creada exitosamente');
+    }
   }
 
   async openTaskDetailModal(listId: string) {

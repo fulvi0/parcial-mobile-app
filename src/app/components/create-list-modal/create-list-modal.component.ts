@@ -19,6 +19,10 @@ export class CreateListModalComponent implements OnInit {
     icon: 'list-outline'
   };
 
+  get isFormValid(): boolean {
+    return this.listData.title.trim().length > 0;
+  }
+
   colors = [
     { name: 'primary', label: 'Azul', value: 'primary' },
     { name: 'secondary', label: 'Morado', value: 'secondary' },
@@ -58,22 +62,33 @@ export class CreateListModalComponent implements OnInit {
       return;
     }
 
-    this.todoService.createTodoList({
-      title: this.listData.title,
-      description: this.listData.description,
-      color: this.listData.color,
-      icon: this.listData.icon,
-      isCompleted: false
-    });
+    try {
+      this.todoService.createTodoList({
+        title: this.listData.title.trim(),
+        description: this.listData.description?.trim() || '',
+        color: this.listData.color,
+        icon: this.listData.icon,
+        isCompleted: false
+      });
 
-    const toast = await this.toastCtrl.create({
-      message: '¡Lista creada exitosamente!',
-      duration: 2000,
-      color: 'success',
-      position: 'top'
-    });
-    await toast.present();
+      const toast = await this.toastCtrl.create({
+        message: '¡Lista creada exitosamente!',
+        duration: 2000,
+        color: 'success',
+        position: 'top'
+      });
+      await toast.present();
 
-    this.modalCtrl.dismiss();
+      this.modalCtrl.dismiss({ created: true });
+    } catch (error) {
+      console.error('Error creating list:', error);
+      const toast = await this.toastCtrl.create({
+        message: 'Error al crear la lista. Inténtalo de nuevo.',
+        duration: 3000,
+        color: 'danger',
+        position: 'top'
+      });
+      await toast.present();
+    }
   }
 }
