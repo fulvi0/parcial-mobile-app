@@ -2,7 +2,58 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --ion-font-family: 'Inter', sans-serif;
+  --ion-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Enhanced Typography Scale */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  
+  /* Line Heights */
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  
+  /* Enhanced Color Palette */
+  --color-gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --color-gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --color-gradient-warning: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --color-gradient-danger: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  
+  /* Enhanced Shadows */
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-strong: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --shadow-floating: 0 12px 40px rgba(0, 0, 0, 0.15);
+  
+  /* Enhanced Spacing System */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  
+  /* Enhanced Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-xxl: 24px;
+  
   /* iOS safe area variables */
   --ion-safe-area-top: env(safe-area-inset-top);
   --ion-safe-area-right: env(safe-area-inset-right);
@@ -154,9 +205,24 @@ ion-content {
   }
 }
 
-/* Asegurar que los iconos tengan el tamaño correcto */
+/* Asegurar que los iconos tengan el tamaño correcto y funcionen en iOS */
 ion-icon {
   font-size: 1.2em;
+  
+  /* iOS icon fixes */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Force hardware acceleration for better iOS performance */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  
+  /* Ensure icons are always visible */
+  opacity: 1 !important;
+  visibility: visible !important;
   
   &[slot="start"] {
     margin-inline-end: 8px;
@@ -168,6 +234,11 @@ ion-icon {
   
   &[slot="icon-only"] {
     font-size: 1.4em;
+  }
+  
+  /* iOS specific icon styling */
+  &.ios {
+    font-weight: 400;
   }
 }
 
@@ -185,14 +256,162 @@ ion-chip {
   --border-radius: 8px;
 }
 
-/* iOS-safe transitions */
+/* Enhanced Typography Classes */
+.text-xs { font-size: var(--font-size-xs); }
+.text-sm { font-size: var(--font-size-sm); }
+.text-base { font-size: var(--font-size-base); }
+.text-lg { font-size: var(--font-size-lg); }
+.text-xl { font-size: var(--font-size-xl); }
+.text-2xl { font-size: var(--font-size-2xl); }
+.text-3xl { font-size: var(--font-size-3xl); }
+
+.font-light { font-weight: var(--font-weight-light); }
+.font-normal { font-weight: var(--font-weight-normal); }
+.font-medium { font-weight: var(--font-weight-medium); }
+.font-semibold { font-weight: var(--font-weight-semibold); }
+.font-bold { font-weight: var(--font-weight-bold); }
+.font-extrabold { font-weight: var(--font-weight-extrabold); }
+
+/* Enhanced Typography for Better Readability */
+body {
+  font-feature-settings: 'kern' 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--ion-color-dark);
+}
+
+p {
+  line-height: var(--line-height-normal);
+  color: var(--ion-color-dark);
+}
+
+/* Accessibility Improvements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus indicators for better accessibility */
+*:focus {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-strong: 0 8px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Enhanced animations and micro-interactions */
 * {
-  transition: all 0.2s ease;
+  /* Use cubic-bezier for more natural animations */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   
   /* Exclude transforms from general transitions on iOS for better performance */
   &:not(.ios *) {
-    transition: all 0.2s ease;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
+}
+
+/* Enhanced button interactions */
+ion-button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:not([disabled]):hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
+  
+  &:not([disabled]):active {
+    transform: translateY(0) scale(0.98);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* Enhanced card animations */
+ion-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-strong);
+  }
+}
+
+/* Enhanced FAB animations */
+ion-fab-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-floating);
+  }
+}
+
+/* Loading animation for better UX */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Apply entrance animations */
+ion-card {
+  animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stats-card .stat-item {
+  animation: slideInLeft 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:nth-child(2) { animation-delay: 0.1s; }
+  &:nth-child(3) { animation-delay: 0.2s; }
 }
 
 ::-webkit-scrollbar {

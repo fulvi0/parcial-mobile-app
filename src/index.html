@@ -30,15 +30,9 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/icon/favicon.png" />
 
-    <!-- Ionicons CDN -->
-    <script
-      type="module"
-      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
-    ></script>
-    <script
-      nomodule
-      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
-    ></script>
+    <!-- iOS icon preload optimization -->
+    <link rel="preload" as="script" href="assets/ionicons/ionicons.esm.js">
+    <link rel="preload" as="script" href="assets/ionicons/ionicons.js">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,5 +48,29 @@
 
   <body>
     <app-root></app-root>
+    
+    <!-- iOS icon loading fallback -->
+    <script>
+      // Ensure ionicons load properly on iOS
+      if (window.navigator.userAgent.includes('iPhone') || window.navigator.userAgent.includes('iPad')) {
+        const loadIonicons = () => {
+          const script1 = document.createElement('script');
+          script1.type = 'module';
+          script1.src = 'https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js';
+          document.head.appendChild(script1);
+          
+          const script2 = document.createElement('script');
+          script2.setAttribute('nomodule', '');
+          script2.src = 'https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js';
+          document.head.appendChild(script2);
+        };
+        
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', loadIonicons);
+        } else {
+          loadIonicons();
+        }
+      }
+    </script>
   </body>
 </html>
